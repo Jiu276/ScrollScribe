@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse all articles on ScrollScribe - Product reviews, platform comparisons, and expert guides">
+  <title>Blog - ScrollScribe</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <div id="header"></div>
+
+  <!-- Blog Section -->
+  <section class="container">
+    <h1 class="section-title">Our Blog</h1>
+    <p class="section-subtitle">Discover insights, reviews, and recommendations</p>
+
+    <!-- Search and Filter Controls -->
+    <div class="blog-controls">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search articles...">
+      </div>
+      <div class="category-filter">
+        <button class="category-btn active" data-category="all">All</button>
+        <button class="category-btn" data-category="Product Recommendations">Product Reviews</button>
+        <button class="category-btn" data-category="Platform Recommendations">Platforms</button>
+      </div>
+    </div>
+
+    <!-- Articles Grid -->
+    <div class="articles-grid" id="articlesGrid"></div>
+
+    <!-- Pagination -->
+    <div class="pagination" id="pagination"></div>
+  </section>
+
+  <!-- Footer -->
+  <div id="footer"></div>
+
+  <!-- Scripts -->
+  <script src="../js/data.js"></script>
+  <script src="../js/components.js"></script>
+  <script>
+    let currentCategory = 'all';
+    let currentPage = 1;
+    let searchQuery = '';
+    const articlesPerPage = 6;
+
+    // Get filtered articles
+    function getFilteredArticles() {
+      let filtered = [...articles];
+
+      // Filter by category
+      if (currentCategory !== 'all') {
+        filtered = filtered.filter(article => article.category === currentCategory);
+      }
+
+      // Filter by search query
+      if (searchQuery) {
+        filtered = filtered.filter(article =>
+          article.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          article.excerpt.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          article.category.toLowerCase().includes(searchQuery.toLowerCase())
+        );
+      }
+
+      // Sort by date (newest first)
+      filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+      return filtered;
+    }
+
+    // Display articles
+    function displayArticles() {
+      const articlesGrid = document.getElementById('articlesGrid');
+      const filtered = getFilteredArticles();
+
+      // Calculate pagination
+      const totalPages = Math.ceil(filtered.length / articlesPerPage);
+      const startIndex = (currentPage - 1) * articlesPerPage;
+      const endIndex = startIndex + articlesPerPage;
+      const paginatedArticles = filtered.slice(startIndex, endIndex);
+
+      // Clear grid
+      articlesGrid.innerHTML = '';
+
+      // Display articles
+      if (paginatedArticles.length === 0) {
+        articlesGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-light); padding: 3rem;">No articles found.</p>';
+      } else {
+        paginatedArticles.forEach(article => {
+          const articleCard = document.createElement('div');
+          articleCard.className = 'article-card';
+          articleCard.innerHTML = `
+            <img src="${article.image}" alt="${article.title}" class="article-image">
+            <div class="article-content">
+              <div class="article-meta">
+                <span class="article-category">${article.category}</span>
+                <span class="article-date">${new Date(article.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+              </div>
+              <h3 class="article-title">${article.title}</h3>
+              <p class="article-excerpt">${article.excerpt}</p>
+              <a href="article.html?id=${article.id}" class="read-more">
+                Read More →
+              </a>
+            </div>
+          `;
+          articlesGrid.appendChild(articleCard);
+        });
+      }
+
+      // Display pagination
+      displayPagination(totalPages);
+    }
+
+    // Display pagination
+    function displayPagination(totalPages) {
+      const pagination = document.getElementById('pagination');
+      pagination.innerHTML = '';
+
+      if (totalPages <= 1) return;
+
+      // Previous button
+      const prevBtn = document.createElement('button');
+      prevBtn.className = 'page-btn';
+      prevBtn.textContent = '← Previous';
+      prevBtn.disabled = currentPage === 1;
+      prevBtn.onclick = () => {
+        if (currentPage > 1) {
+          currentPage--;
+          displayArticles();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      };
+      pagination.appendChild(prevBtn);
+
+      // Page numbers
+      for (let i = 1; i <= totalPages; i++) {
+        const pageBtn = document.createElement('button');
+        pageBtn.className = 'page-btn' + (i === currentPage ? ' active' : '');
+        pageBtn.textContent = i;
+        pageBtn.onclick = () => {
+          currentPage = i;
+          displayArticles();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+        pagination.appendChild(pageBtn);
+      }
+
+      // Next button
+      const nextBtn = document.createElement('button');
+      nextBtn.className = 'page-btn';
+      nextBtn.textContent = 'Next →';
+      nextBtn.disabled = currentPage === totalPages;
+      nextBtn.onclick = () => {
+        if (currentPage < totalPages) {
+          currentPage++;
+          displayArticles();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      };
+      pagination.appendChild(nextBtn);
+    }
+
+    // Category filter
+    document.addEventListener('DOMContentLoaded', function() {
+      const categoryBtns = document.querySelectorAll('.category-btn');
+      categoryBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          categoryBtns.forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          currentCategory = this.dataset.category;
+          currentPage = 1;
+          displayArticles();
+        });
+      });
+
+      // Search functionality
+      const searchInput = document.getElementById('searchInput');
+      searchInput.addEventListener('input', function() {
+        searchQuery = this.value;
+        currentPage = 1;
+        displayArticles();
+      });
+
+      // Check for category parameter in URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const categoryParam = urlParams.get('category');
+      if (categoryParam) {
+        currentCategory = categoryParam;
+        const targetBtn = Array.from(categoryBtns).find(btn => btn.dataset.category === categoryParam);
+        if (targetBtn) {
+          categoryBtns.forEach(b => b.classList.remove('active'));
+          targetBtn.classList.add('active');
+        }
+      }
+
+      // Initial display
+      displayArticles();
+    });
+  </script>
+</body>
+</html>

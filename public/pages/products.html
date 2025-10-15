@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover top-rated products with expert reviews and recommendations">
+  <title>Products - ScrollScribe</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <div id="header"></div>
+
+  <!-- Products Section -->
+  <section class="container">
+    <h1 class="section-title">Featured Products</h1>
+    <p class="section-subtitle">Expertly curated products with detailed reviews and ratings</p>
+
+    <!-- Products Grid -->
+    <div class="products-grid" id="productsGrid"></div>
+  </section>
+
+  <!-- Footer -->
+  <div id="footer"></div>
+
+  <!-- Scripts -->
+  <script src="../js/data.js"></script>
+  <script src="../js/components.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const productsGrid = document.getElementById('productsGrid');
+
+      products.forEach(product => {
+        const productCard = document.createElement('div');
+        productCard.className = 'product-card';
+        productCard.innerHTML = `
+          <img src="${product.image}" alt="${product.name}" class="product-image">
+          <div class="product-info">
+            <h3 class="product-name">${product.name}</h3>
+            <p class="product-description">${product.description}</p>
+            <div class="product-rating">
+              ${'★'.repeat(Math.floor(product.rating))}${'☆'.repeat(5 - Math.floor(product.rating))}
+              <span>${product.rating}</span>
+            </div>
+            <div class="product-price">${product.price}</div>
+            <button class="product-btn" onclick="window.location.href='product.html?id=${product.id}'">View Details</button>
+          </div>
+        `;
+        productsGrid.appendChild(productCard);
+      });
+    });
+  </script>
+</body>
+</html>

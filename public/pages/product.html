@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Product details and review">
+  <title>Product - ScrollScribe</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .product-detail-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .product-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      padding: 3rem;
+    }
+
+    .product-detail-image {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .product-detail-info h1 {
+      font-size: 2.2rem;
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+    }
+
+    .product-category-badge {
+      display: inline-block;
+      padding: 0.4rem 1.2rem;
+      background: var(--bg-light);
+      color: var(--text-dark);
+      border-radius: 50px;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .product-detail-rating {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      font-size: 1.2rem;
+      color: var(--secondary-color);
+    }
+
+    .product-detail-price {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: var(--secondary-color);
+      margin-bottom: 1.5rem;
+    }
+
+    .product-detail-description {
+      color: var(--text-light);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+      font-size: 1.1rem;
+    }
+
+    .product-features {
+      background: var(--bg-light);
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin-bottom: 2rem;
+    }
+
+    .product-features h3 {
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+    }
+
+    .product-features ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .product-features li {
+      padding: 0.5rem 0;
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .product-features li::before {
+      content: '✓';
+      color: var(--secondary-color);
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    .product-actions {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .buy-btn {
+      flex: 1;
+      padding: 1rem 2rem;
+      background: var(--secondary-color);
+      color: var(--white);
+      border: none;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .buy-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+    }
+
+    .wishlist-btn {
+      padding: 1rem 1.5rem;
+      background: var(--white);
+      color: var(--primary-color);
+      border: 2px solid var(--primary-color);
+      border-radius: 50px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .wishlist-btn:hover {
+      background: var(--primary-color);
+      color: var(--white);
+    }
+
+    @media (max-width: 768px) {
+      .product-detail-grid {
+        grid-template-columns: 1fr;
+        padding: 2rem;
+        gap: 2rem;
+      }
+
+      .product-detail-image {
+        height: 300px;
+      }
+
+      .product-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div id="header"></div>
+
+  <!-- Product Detail -->
+  <section class="container">
+    <div class="product-detail-container">
+      <div class="product-detail-grid" id="productDetail"></div>
+    </div>
+
+    <!-- Related Products -->
+    <div style="margin-top: 4rem;">
+      <h2 class="section-title">Related Products</h2>
+      <div class="products-grid" id="relatedProducts"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div id="footer"></div>
+
+  <!-- Scripts -->
+  <script src="../js/data.js"></script>
+  <script src="../js/components.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Get product ID from URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const productId = parseInt(urlParams.get('id'));
+
+      // Find the product
+      const product = products.find(p => p.id === productId);
+
+      if (!product) {
+        document.querySelector('.container').innerHTML = '<h2 class="section-title">Product not found</h2><p class="section-subtitle">The product you are looking for does not exist.</p>';
+        return;
+      }
+
+      // Display product details
+      const productDetail = document.getElementById('productDetail');
+      productDetail.innerHTML = `
+        <div>
+          <img src="${product.image}" alt="${product.name}" class="product-detail-image">
+        </div>
+        <div class="product-detail-info">
+          <span class="product-category-badge">${product.category}</span>
+          <h1>${product.name}</h1>
+          <div class="product-detail-rating">
+            ${'★'.repeat(Math.floor(product.rating))}${'☆'.repeat(5 - Math.floor(product.rating))}
+            <span style="color: var(--text-dark); font-size: 1rem;">${product.rating} out of 5</span>
+          </div>
+          <div class="product-detail-price">${product.price}</div>
+          <p class="product-detail-description">${product.description}</p>
+          ${product.features ? `
+            <div class="product-features">
+              <h3>Key Features</h3>
+              <ul>
+                ${product.features.map(feature => `<li>${feature}</li>`).join('')}
+              </ul>
+            </div>
+          ` : ''}
+          <div class="product-actions">
+            <button class="buy-btn" onclick="alert('This is a demo. In a real store, this would add the item to your cart.')">Add to Cart</button>
+            <button class="wishlist-btn" onclick="alert('Added to wishlist!')">♥</button>
+          </div>
+        </div>
+      `;
+
+      // Update page title
+      document.title = product.name + ' - ScrollScribe';
+
+      // Display related products (same category, exclude current)
+      const relatedProductsContainer = document.getElementById('relatedProducts');
+      const relatedProducts = products
+        .filter(p => p.category === product.category && p.id !== product.id)
+        .slice(0, 3);
+
+      if (relatedProducts.length === 0) {
+        // If no related products in same category, show random products
+        const randomProducts = products
+          .filter(p => p.id !== product.id)
+          .sort(() => 0.5 - Math.random())
+          .slice(0, 3);
+
+        randomProducts.forEach(relatedProduct => {
+          displayRelatedProduct(relatedProduct, relatedProductsContainer);
+        });
+      } else {
+        relatedProducts.forEach(relatedProduct => {
+          displayRelatedProduct(relatedProduct, relatedProductsContainer);
+        });
+      }
+    });
+
+    function displayRelatedProduct(product, container) {
+      const productCard = document.createElement('div');
+      productCard.className = 'product-card';
+      productCard.innerHTML = `
+        <img src="${product.image}" alt="${product.name}" class="product-image">
+        <div class="product-info">
+          <h3 class="product-name">${product.name}</h3>
+          <p class="product-description">${product.description}</p>
+          <div class="product-rating">
+            ${'★'.repeat(Math.floor(product.rating))}${'☆'.repeat(5 - Math.floor(product.rating))}
+            <span>${product.rating}</span>
+          </div>
+          <div class="product-price">${product.price}</div>
+          <button class="product-btn" onclick="window.location.href='product.html?id=${product.id}'">View Details</button>
+        </div>
+      `;
+      container.appendChild(productCard);
+    }
+  </script>
+</body>
+</html>

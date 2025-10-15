@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ScrollScribe - Your source for insightful articles, product recommendations, and platform reviews">
+  <title>ScrollScribe - Insightful Articles & Product Reviews</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <div id="header"></div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-background"></div>
+    <div class="hero-content">
+      <h1>Discover. Learn. Decide.</h1>
+      <p>Your trusted source for comprehensive product reviews, platform comparisons, and expert recommendations</p>
+      <a href="pages/blog.html" class="cta-button">Explore Articles</a>
+    </div>
+  </section>
+
+  <!-- Featured Articles Preview -->
+  <section class="container">
+    <h2 class="section-title">Featured Articles</h2>
+    <p class="section-subtitle">Explore our latest insights and recommendations</p>
+
+    <div class="articles-grid" id="featuredArticles"></div>
+
+    <div style="text-align: center; margin-top: 2rem;">
+      <a href="pages/blog.html" class="cta-button">View All Articles</a>
+    </div>
+  </section>
+
+  <!-- Featured Products Preview -->
+  <section class="container" style="background: var(--bg-light); margin: 0; padding: 4rem 2rem; max-width: 100%;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <h2 class="section-title">Featured Products</h2>
+      <p class="section-subtitle">Curated selection of top-rated products</p>
+
+      <div class="products-grid" id="featuredProducts"></div>
+
+      <div style="text-align: center; margin-top: 2rem;">
+        <a href="pages/products.html" class="cta-button">View All Products</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose ScrollScribe -->
+  <section class="container">
+    <h2 class="section-title">Why Choose ScrollScribe?</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 3rem;">
+      <div style="text-align: center; padding: 2rem;">
+        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--secondary-color), var(--accent-color)); border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem;">📝</div>
+        <h3 style="color: var(--primary-color); margin-bottom: 0.5rem;">Expert Reviews</h3>
+        <p style="color: var(--text-light);">In-depth analysis and honest opinions on products and platforms</p>
+      </div>
+      <div style="text-align: center; padding: 2rem;">
+        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--secondary-color), var(--accent-color)); border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem;">🎯</div>
+        <h3 style="color: var(--primary-color); margin-bottom: 0.5rem;">Unbiased Recommendations</h3>
+        <p style="color: var(--text-light);">Transparent comparisons to help you make informed decisions</p>
+      </div>
+      <div style="text-align: center; padding: 2rem;">
+        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--secondary-color), var(--accent-color)); border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem;">⚡</div>
+        <h3 style="color: var(--primary-color); margin-bottom: 0.5rem;">Always Updated</h3>
+        <p style="color: var(--text-light);">Fresh content with the latest trends and innovations</p>
+      </div>
+      <div style="text-align: center; padding: 2rem;">
+        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--secondary-color), var(--accent-color)); border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem;">💡</div>
+        <h3 style="color: var(--primary-color); margin-bottom: 0.5rem;">Comprehensive Guides</h3>
+        <p style="color: var(--text-light);">Detailed tutorials and comparisons for better understanding</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div id="footer"></div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+    // Display featured articles (latest 3)
+    document.addEventListener('DOMContentLoaded', function() {
+      const featuredArticlesContainer = document.getElementById('featuredArticles');
+      const featuredArticles = articles.slice(0, 3);
+
+      featuredArticles.forEach(article => {
+        const articleCard = document.createElement('div');
+        articleCard.className = 'article-card';
+        articleCard.innerHTML = `
+          <img src="${article.image}" alt="${article.title}" class="article-image">
+          <div class="article-content">
+            <div class="article-meta">
+              <span class="article-category">${article.category}</span>
+              <span class="article-date">${new Date(article.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+            </div>
+            <h3 class="article-title">${article.title}</h3>
+            <p class="article-excerpt">${article.excerpt}</p>
+            <a href="pages/article.html?id=${article.id}" class="read-more">
+              Read More →
+            </a>
+          </div>
+        `;
+        featuredArticlesContainer.appendChild(articleCard);
+      });
+
+      // Display featured products (first 3)
+      const featuredProductsContainer = document.getElementById('featuredProducts');
+      const featuredProducts = products.slice(0, 3);
+
+      featuredProducts.forEach(product => {
+        const productCard = document.createElement('div');
+        productCard.className = 'product-card';
+        productCard.innerHTML = `
+          <img src="${product.image}" alt="${product.name}" class="product-image">
+          <div class="product-info">
+            <h3 class="product-name">${product.name}</h3>
+            <p class="product-description">${product.description}</p>
+            <div class="product-rating">
+              ${'★'.repeat(Math.floor(product.rating))}${'☆'.repeat(5 - Math.floor(product.rating))}
+              <span>${product.rating}</span>
+            </div>
+            <div class="product-price">${product.price}</div>
+            <button class="product-btn" onclick="window.location.href='pages/product.html?id=${product.id}'">View Details</button>
+          </div>
+        `;
+        featuredProductsContainer.appendChild(productCard);
+      });
+    });
+  </script>
+</body>
+</html>

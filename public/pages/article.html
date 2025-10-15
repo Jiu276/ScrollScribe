@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Read full article on ScrollScribe">
+  <title>Article - ScrollScribe</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .article-header {
+      max-width: 900px;
+      margin: 0 auto 3rem;
+      text-align: center;
+    }
+
+    .article-hero-image {
+      width: 100%;
+      max-height: 500px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 3rem;
+      box-shadow: var(--shadow);
+    }
+
+    .article-layout {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .article-main {
+      min-width: 0;
+    }
+
+    .article-full-content {
+      background: var(--white);
+      padding: 3rem;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    .article-full-content h2 {
+      color: var(--primary-color);
+      margin: 2.5rem 0 1.2rem;
+      font-size: 2rem;
+      font-weight: 700;
+      padding-bottom: 0.5rem;
+      border-bottom: 3px solid var(--secondary-color);
+    }
+
+    .article-full-content h3 {
+      color: var(--primary-color);
+      margin: 2rem 0 1rem;
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .article-full-content p {
+      margin-bottom: 1.5rem;
+      color: var(--text-light);
+    }
+
+    .article-full-content strong {
+      color: var(--primary-color);
+      font-weight: 600;
+    }
+
+    .article-sidebar {
+      position: sticky;
+      top: 100px;
+    }
+
+    .sidebar-card {
+      background: var(--white);
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+
+    .sidebar-card h3 {
+      color: var(--primary-color);
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--bg-light);
+    }
+
+    .share-buttons {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .share-btn {
+      flex: 1;
+      min-width: 60px;
+      padding: 0.6rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+    }
+
+    .share-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .share-twitter {
+      background: #1DA1F2;
+      color: white;
+    }
+
+    .share-facebook {
+      background: #1877F2;
+      color: white;
+    }
+
+    .share-linkedin {
+      background: #0A66C2;
+      color: white;
+    }
+
+    .share-copy {
+      background: var(--accent-color);
+      color: white;
+    }
+
+    .reading-time {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-light);
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .reading-time svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .article-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+
+    .stat-item svg {
+      width: 16px;
+      height: 16px;
+      color: var(--secondary-color);
+    }
+
+    .table-of-contents {
+      list-style: none;
+      padding: 0;
+    }
+
+    .table-of-contents li {
+      margin-bottom: 0.5rem;
+    }
+
+    .table-of-contents a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-size: 0.9rem;
+      display: block;
+      padding: 0.3rem 0;
+      border-left: 2px solid transparent;
+      padding-left: 0.8rem;
+      transition: all 0.3s ease;
+    }
+
+    .table-of-contents a:hover {
+      color: var(--secondary-color);
+      border-left-color: var(--secondary-color);
+      padding-left: 1rem;
+    }
+
+    .article-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.5rem;
+      background: linear-gradient(135deg, var(--bg-light), var(--white));
+      border-radius: 12px;
+      margin-top: 3rem;
+      border: 1px solid rgba(212, 175, 55, 0.1);
+    }
+
+    .author-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: white;
+      font-weight: 700;
+    }
+
+    .author-info h4 {
+      color: var(--primary-color);
+      margin-bottom: 0.3rem;
+    }
+
+    .author-info p {
+      color: var(--text-light);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    .related-articles {
+      max-width: 1200px;
+      margin: 4rem auto 0;
+    }
+
+    @media (max-width: 968px) {
+      .article-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .article-sidebar {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .article-full-content {
+        padding: 2rem 1.5rem;
+        font-size: 1rem;
+      }
+
+      .article-full-content h2 {
+        font-size: 1.6rem;
+      }
+
+      .article-full-content h3 {
+        font-size: 1.3rem;
+      }
+
+      .article-sidebar {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div id="header"></div>
+
+  <!-- Article Content -->
+  <section class="container">
+    <div class="article-header">
+      <div class="article-meta" style="justify-content: center; margin-bottom: 1rem;">
+        <span class="article-category" id="articleCategory"></span>
+        <span class="article-date" id="articleDate"></span>
+      </div>
+      <h1 class="section-title" id="articleTitle" style="margin-bottom: 1.5rem;"></h1>
+      <p class="section-subtitle" id="articleExcerpt"></p>
+      <div class="reading-time" style="justify-content: center;">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <span id="readingTime">5 min read</span>
+      </div>
+    </div>
+
+    <img id="articleHeroImage" class="article-hero-image" alt="">
+
+    <div class="article-layout">
+      <div class="article-main">
+        <div class="article-full-content" id="articleContent"></div>
+
+        <!-- Author Info -->
+        <div class="article-author">
+          <div class="author-avatar">SS</div>
+          <div class="author-info">
+            <h4>ScrollScribe Editorial Team</h4>
+            <p>Expert reviews and recommendations you can trust</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="article-sidebar">
+        <!-- Share Card -->
+        <div class="sidebar-card">
+          <h3>Share This Article</h3>
+          <div class="share-buttons">
+            <button class="share-btn share-twitter" onclick="shareOnTwitter()" title="Share on Twitter">
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
+              </svg>
+            </button>
+            <button class="share-btn share-facebook" onclick="shareOnFacebook()" title="Share on Facebook">
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+              </svg>
+            </button>
+            <button class="share-btn share-linkedin" onclick="shareOnLinkedIn()" title="Share on LinkedIn">
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+            </button>
+            <button class="share-btn share-copy" onclick="copyLink()" title="Copy Link">
+              <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Article Stats -->
+        <div class="sidebar-card">
+          <h3>Article Info</h3>
+          <div class="article-stats">
+            <div class="stat-item">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+              </svg>
+              <span id="sidebarCategory">Category</span>
+            </div>
+            <div class="stat-item">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
+              <span id="sidebarDate">Date</span>
+            </div>
+            <div class="stat-item">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+              </svg>
+              <span id="wordCount">0 words</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Table of Contents -->
+        <div class="sidebar-card" id="tocCard" style="display: none;">
+          <h3>Table of Contents</h3>
+          <ul class="table-of-contents" id="tableOfContents"></ul>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Related Articles -->
+    <div class="related-articles">
+      <h2 class="section-title" style="margin-top: 4rem;">Related Articles</h2>
+      <div class="articles-grid" id="relatedArticles"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div id="footer"></div>
+
+  <!-- Scripts -->
+  <script src="../js/data.js"></script>
+  <script src="../js/components.js"></script>
+  <script>
+    let currentArticle;
+
+    document.addEventListener('DOMContentLoaded', function() {
+      // Get article ID from URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const articleId = parseInt(urlParams.get('id'));
+
+      // Find the article
+      const article = articles.find(a => a.id === articleId);
+      currentArticle = article;
+
+      if (!article) {
+        document.querySelector('.container').innerHTML = '<h2 class="section-title">Article not found</h2><p class="section-subtitle">The article you are looking for does not exist.</p>';
+        return;
+      }
+
+      // Display article
+      const formattedDate = new Date(article.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+      document.getElementById('articleCategory').textContent = article.category;
+      document.getElementById('articleDate').textContent = formattedDate;
+      document.getElementById('articleTitle').textContent = article.title;
+      document.getElementById('articleExcerpt').textContent = article.excerpt;
+      document.getElementById('articleHeroImage').src = article.image;
+      document.getElementById('articleHeroImage').alt = article.title;
+      document.getElementById('articleContent').innerHTML = article.content;
+
+      // Update sidebar info
+      document.getElementById('sidebarCategory').textContent = article.category;
+      document.getElementById('sidebarDate').textContent = formattedDate;
+
+      // Calculate and display reading time
+      const wordCount = article.content.replace(/<[^>]*>/g, '').split(/\s+/).length;
+      const readingTime = Math.ceil(wordCount / 200); // Average reading speed: 200 words/min
+      document.getElementById('readingTime').textContent = `${readingTime} min read`;
+      document.getElementById('wordCount').textContent = `${wordCount.toLocaleString()} words`;
+
+      // Generate table of contents
+      generateTableOfContents();
+
+      // Update page title
+      document.title = article.title + ' - ScrollScribe';
+
+      // Display related articles (same category, exclude current)
+      const relatedArticlesContainer = document.getElementById('relatedArticles');
+      const relatedArticles = articles
+        .filter(a => a.category === article.category && a.id !== article.id)
+        .slice(0, 3);
+
+      if (relatedArticles.length === 0) {
+        // If no related articles in same category, show random articles
+        const randomArticles = articles
+          .filter(a => a.id !== article.id)
+          .sort(() => 0.5 - Math.random())
+          .slice(0, 3);
+
+        randomArticles.forEach(relatedArticle => {
+          displayRelatedArticle(relatedArticle, relatedArticlesContainer);
+        });
+      } else {
+        relatedArticles.forEach(relatedArticle => {
+          displayRelatedArticle(relatedArticle, relatedArticlesContainer);
+        });
+      }
+    });
+
+    function displayRelatedArticle(article, container) {
+      const articleCard = document.createElement('div');
+      articleCard.className = 'article-card';
+      articleCard.innerHTML = `
+        <img src="${article.image}" alt="${article.title}" class="article-image">
+        <div class="article-content">
+          <div class="article-meta">
+            <span class="article-category">${article.category}</span>
+            <span class="article-date">${new Date(article.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+          </div>
+          <h3 class="article-title">${article.title}</h3>
+          <p class="article-excerpt">${article.excerpt}</p>
+          <a href="article.html?id=${article.id}" class="read-more">
+            Read More →
+          </a>
+        </div>
+      `;
+      container.appendChild(articleCard);
+    }
+
+    function generateTableOfContents() {
+      const content = document.getElementById('articleContent');
+      const headings = content.querySelectorAll('h2, h3');
+
+      if (headings.length > 3) {
+        const tocList = document.getElementById('tableOfContents');
+        const tocCard = document.getElementById('tocCard');
+
+        headings.forEach((heading, index) => {
+          const id = 'heading-' + index;
+          heading.id = id;
+
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = '#' + id;
+          a.textContent = heading.textContent;
+          a.style.paddingLeft = heading.tagName === 'H3' ? '1.5rem' : '0.8rem';
+
+          li.appendChild(a);
+          tocList.appendChild(li);
+        });
+
+        tocCard.style.display = 'block';
+      }
+    }
+
+    // Share functions
+    function shareOnTwitter() {
+      const url = encodeURIComponent(window.location.href);
+      const text = encodeURIComponent(currentArticle.title);
+      window.open(`https://twitter.com/intent/tweet?url=${url}&text=${text}`, '_blank', 'width=600,height=400');
+    }
+
+    function shareOnFacebook() {
+      const url = encodeURIComponent(window.location.href);
+      window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank', 'width=600,height=400');
+    }
+
+    function shareOnLinkedIn() {
+      const url = encodeURIComponent(window.location.href);
+      window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}`, '_blank', 'width=600,height=400');
+    }
+
+    function copyLink() {
+      const url = window.location.href;
+      navigator.clipboard.writeText(url).then(() => {
+        const btn = event.target.closest('.share-btn');
+        const originalHTML = btn.innerHTML;
+        btn.innerHTML = `<svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+        </svg>`;
+        btn.style.background = '#10b981';
+
+        setTimeout(() => {
+          btn.innerHTML = originalHTML;
+          btn.style.background = '';
+        }, 2000);
+      }).catch(err => {
+        alert('Failed to copy link');
+      });
+    }
+  </script>
+</body>
+</html>
